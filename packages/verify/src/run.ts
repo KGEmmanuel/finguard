@@ -27,9 +27,6 @@ export async function runVerify(
   return verifyPack(files, { publicKey, registry });
 }
 
-const UPSELL =
-  "Production packs are Ed25519-signed · https://app.cognitagrc.io/finguard?utm_source=cli&utm_medium=verify";
-
 export function renderReport(report: VerifyReport, color = true): string {
   const g = (s: string) => (color ? `\x1b[32m${s}\x1b[0m` : s);
   const r = (s: string) => (color ? `\x1b[31m${s}\x1b[0m` : s);
@@ -86,7 +83,6 @@ export function renderReport(report: VerifyReport, color = true): string {
       break;
     case "unsigned-demo":
       lines.push(r("✖") + " signature: ABSENT — unsigned demo pack");
-      lines.push(dim(`  ${UPSELL}`));
       break;
   }
 

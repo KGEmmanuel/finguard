@@ -16,7 +16,6 @@ MIT-licensed. Perfect for evaluating AI GRC or running lightweight governance in
 
 **Not included** — upgrade to Team or Enterprise for:
 - SSO / SAML, multi-tenant orgs
-- Signed evidence packs, SIEM export
 - Curated policy packs (SOC 2, ISO 42001, EU AI Act, NIST AI RMF)
 - SLA & priority support
 

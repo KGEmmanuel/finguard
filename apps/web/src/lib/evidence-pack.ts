@@ -341,7 +341,7 @@ export async function runMockExam(user: CurrentUser): Promise<ExamResult> {
   pdf.text(`Produced by ${producedByLine} — unsigned demo pack`, 40, 155);
   pdf.text(`Pack hash ${packHash.slice(0, 24)}… (Spec v${PACK_SPEC_VERSION})`, 40, 170);
   pdf.text(
-    "Verify offline: npx finguard-verify <this-zip> · Ed25519-signed packs at app.cognitagrc.io",
+    "Verify offline: npx finguard-verify <this-zip>",
     40,
     185,
   );
@@ -779,7 +779,7 @@ export async function verifyEvidencePack(file: File | Blob): Promise<VerifyResul
       ok: report.signature !== "signed-invalid",
       detail:
         report.signature === "unsigned-demo"
-          ? "ABSENT — unsigned demo pack (production packs are Ed25519-signed)"
+          ? "ABSENT — unsigned demo pack"
           : report.signature,
     });
   } else {

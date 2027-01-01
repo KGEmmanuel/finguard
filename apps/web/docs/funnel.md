@@ -34,8 +34,6 @@ Instrumentation lives in the `funnel_events` table and in the
 
 ## What's paid at `app.cognitagrc.io`
 
-- Signed policy pack subscription (SOC 2, ISO 42001, EU AI Act, NIST
-  AI RMF), delivered on release cadence.
 - **Inline enforce mode** for Tier-1 agents with break-glass.
 - Two-plane deployment: control plane (SaaS) + client-data plane
   (customer VNet, Foundry Managed App).

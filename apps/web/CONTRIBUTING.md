@@ -21,7 +21,7 @@ bun run build     # production build
 
 Dashboard, Inventory, Agents, Guardrails, Audit, demo mode, and the Lovable Cloud schema / RLS migrations.
 
-Please do NOT send PRs for enterprise features (SSO/SAML, signed evidence packs, curated policy packs, multi-tenant admin). Those live in the closed-source Cognita GRC platform.
+Please do NOT send PRs for enterprise features (SSO/SAML, curated policy packs, multi-tenant admin). Those live in the closed-source Cognita GRC platform.
 
 ## Style
 

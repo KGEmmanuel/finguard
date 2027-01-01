@@ -11,7 +11,7 @@ Financial-services teams shipping AI/LLM features need to answer three questions
 
 1. What AI systems and agents do we actually run?
 2. What guardrails fire, and who overrode them?
-3. Can we prove it, with signed evidence, on demand?
+3. Can we prove it, on demand?
 
 Finguard is our take on that as a lightweight app: an inventory of AI systems, an agent monitor, policy guardrails with hard-block / soft-flag / silent-log tiers, and an append-only audit vault with CSV/PDF export.
 
@@ -19,7 +19,7 @@ Stack: TanStack Start (React 19), Vite 7, Tailwind v4, shadcn/ui, Supabase (auth
 
 - Repo: https://github.com/KGEmmanuel/vigil-mesh
 - Live demo: https://app.cognitagrc.io/finguard  (demo@cognita.io, see auth screen)
-- Paid tiers (SSO/SAML, signed evidence, policy packs): https://app.cognitagrc.io/pricing
+- Paid tiers (SSO/SAML, policy packs): https://app.cognitagrc.io/pricing
 
 Happy to answer questions on the RLS model, the guardrail tiering, or why we split open-core the way we did.
 
@@ -34,6 +34,6 @@ Inventory your AI systems, monitor agents, run policy guardrails, and keep an au
 - Repo → github.com/KGEmmanuel/vigil-mesh
 - Demo → app.cognitagrc.io/finguard
 
-SSO, signed evidence packs, and curated policy packs stay in the paid tiers.
+SSO and curated policy packs stay in the paid tiers.
 
 #AIGovernance #GRC #Fintech #OpenSource

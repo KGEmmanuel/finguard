@@ -28,7 +28,7 @@ paid Cognita GRC platform.
 - Finguard's OSS scope is fixed: Dashboard, Inventory, Agents,
   Guardrails, Audit, demo mode, the Lovable Cloud schema, and the
   outcome KPI board.
-- Enterprise features (SSO, signed evidence packs, curated policy
+- Enterprise features (SSO, curated policy
   packs, multi-tenant control plane, Foundry runtime) live in the
   closed-source Cognita GRC platform and will not be accepted as PRs
   here. See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
