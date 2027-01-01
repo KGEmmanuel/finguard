@@ -1,7 +1,6 @@
 /**
- * Generate an Ed25519 keypair for pack signing (ops tooling — the commercial
- * control plane holds production keys in KMS/HSM; this is for local testing
- * and design-partner pilots). NEVER commit a private key.
+ * Generate an Ed25519 keypair for pack signing on your own
+ * machine, for testing. NEVER commit a private key.
  *
  * Usage: tsx scripts/keygen.ts <key_id>
  */

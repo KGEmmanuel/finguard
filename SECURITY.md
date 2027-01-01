@@ -10,7 +10,7 @@ You will receive an acknowledgment within **48 hours** and a triage decision wit
 
 ## Scope
 
-In scope: this repository, the `finguard-verify` CLI, the evidence-pack format (spec confusion attacks, hash-scope ambiguity, manifest forgery), and the hosted demo at finguard.cognitagrc.io. Out of scope: the commercial control plane at app.cognitagrc.io (report to the same address; different response team), social engineering, volumetric DoS.
+In scope: this repository, the `finguard-verify` CLI, and the evidence-pack format (spec confusion attacks, hash-scope ambiguity, manifest forgery). Out of scope: the commercial control plane at app.cognitagrc.io (report to the same address; different response team), social engineering, volumetric DoS.
 
 Of particular interest: anything that lets a pack **verify successfully while its contents were tampered with**. That is the property this project exists to provide.
 

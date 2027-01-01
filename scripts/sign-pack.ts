@@ -1,9 +1,8 @@
 /**
- * Sign an evidence pack's MANIFEST (ops tooling / design-partner pilots).
+ * Sign an evidence pack's MANIFEST on your own machine, with your own key.
  * Reads a pack zip, signs ascii(pack_hash) with an Ed25519 private key
  * (pkcs8 base64 via env FINGUARD_SIGNING_KEY), and writes a new zip with
- * the signed MANIFEST. Production signing runs in the Cognita control plane:
- * POST /api/v1/finguard/sign — only the MANIFEST hash ever leaves the tenant.
+ * the signed MANIFEST.
  *
  * Usage: FINGUARD_SIGNING_KEY=<pkcs8-b64> tsx scripts/sign-pack.ts <pack.zip> <key_id>
  */

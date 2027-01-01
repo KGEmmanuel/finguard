@@ -2,7 +2,10 @@
 
 The harness is the loop between FinGuard and the client's regulated
 environment. Top-tier Forward-Deployed Engineers treat it as a
-first-class product, not glue. This doc is the shape we build to.
+first-class product, not glue.
+
+> **Design note, not a product.** What follows was drawn and is not built or
+> offered. Packs are unsigned.
 
 > See `docs/outcomes.md` for the outcomes the harness serves. The harness
 > exists so sub-outcomes A–E hold **inside a customer VNet** without
@@ -23,7 +26,7 @@ first-class product, not glue. This doc is the shape we build to.
 │                                            [Evidence pack builder]  │
 │                                                        │            │
 └────────────────────────────────────────────────────────┼────────────┘
-                                                         │ signed pack
+                                                         │ pack
                                                          ▼
                                         [Regulator delivery channel]
                                      (email / SFTP / secure portal)
@@ -44,30 +47,22 @@ first-class product, not glue. This doc is the shape we build to.
 | Agent telemetry ingestion   | ✅ | — |
 | Guardrail evaluation        | ✅ | — |
 | Immutable audit vault       | ✅ | — |
-| Evidence pack build + sign  | ✅ | — |
+| Evidence pack build         | ✅ | — |
 | Regulator delivery          | ✅ | — |
 | Policy pack **authoring**   | — | ✅ |
-| Policy pack **distribution**| pulls | serves signed |
+| Policy pack **distribution**| pulls | serves |
 | Model card registry         | mirrors | authoritative |
 | Cross-tenant benchmarks     | — | ✅ (aggregated only) |
 | Tenant provisioning         | — | ✅ |
 | Outcome KPI aggregation     | local rollup | anonymized rollup |
 
 Rule: **no raw event, prompt, or vault entry ever leaves the tenant.**
-Only signed artifacts (evidence packs, policy pack acknowledgements) and
+Only artifacts (evidence packs, policy pack acknowledgements) and
 anonymized metric counts cross the boundary.
 
 ## Non-negotiables a top FDE bakes in from day one
 
-### 1. Signed policy packs (Ed25519)
-
-Each pack (SOC 2, ISO 42001, EU AI Act, NIST AI RMF) is a versioned,
-Ed25519-signed bundle. The client-side loader pulls, verifies against
-the bundled Cognita public key, and refuses to load on mismatch. This
-is how the "curated packs" tier is sold without ever touching customer
-data.
-
-### 2. Deterministic, reproducible evidence
+### 1. Deterministic, reproducible evidence
 
 Same inputs + same policy pack version = byte-identical
 `MANIFEST.json`. Regulators trust what they can re-derive. FinGuard is
@@ -76,7 +71,7 @@ regenerating the PDF does not invalidate the anchor. The remaining work
 is stable serialization of every JSON/CSV and locking non-determinism
 in the PDF layer.
 
-### 3. Inline enforce mode, not monitor-only
+### 2. Inline enforce mode, not monitor-only
 
 For Tier-1 agents (execution, order-routing), the guardrail engine must
 **block** — not just log. Break-glass is tied to the existing
@@ -85,14 +80,14 @@ through with a hash-anchored justification that lands in the vault
 before the action proceeds. Monitor-only is the free-tier default;
 enforce mode is the enterprise upgrade.
 
-### 4. Regulator SDK
+### 3. Regulator SDK
 
 Ship a small `finguard verify pack.zip` CLI with a bundled Cognita
 public key directly to regulators (OCC, FCA, MAS, SEC). They run our
 CLI against our pack, offline, and get a green/red result. This alone
 closes ~80% of exam meetings.
 
-### 5. Data-never-leaves-tenant guarantee
+### 4. Data-never-leaves-tenant guarantee
 
 Contractually and technically. Bank compliance (OCC 2013-29, FCA
 SYSC 8.1, MAS OSPAR) requires vendors to demonstrate that customer
@@ -105,8 +100,6 @@ architecture property, not a policy promise.
 | ------------------------ | ------------------------- | ---------------------------- |
 | Deployment plane         | Single-plane (Lovable Cloud) | Two-plane (customer VNet + Cognita SaaS) |
 | Enforcement mode         | Monitor-only              | Inline enforce for Tier-1 with break-glass |
-| Policy packs             | Hardcoded in app          | Signed, versioned, remotely delivered |
-| Evidence pack signing    | Pack hash only            | Detached Ed25519 + bundled public key |
 | Regulator delivery       | Manual download           | SFTP / secure portal + `finguard verify` CLI |
 | Vault storage            | Postgres append-only trigger | Azure SQL Ledger / immutable blob |
 | KPI aggregation          | Local nightly job         | Local + anonymized rollup to control plane |
@@ -127,8 +120,6 @@ banking clients that have already procured Azure.
 - **Azure SQL Ledger** — vault storage with native cryptographic
   tamper-evidence. Replaces the Postgres append-only trigger for the
   enterprise plane.
-- **Azure Managed HSM (FIPS 140-3 Level 3)** — signing keys for
-  evidence packs and policy pack verification.
 - **Entra ID + Conditional Access** — identity, MFA, session policy,
   SSO to Cognita control plane.
 - **Microsoft Purview** — data classification handoff so sensitive
@@ -155,6 +146,5 @@ Foundry costs zero engineering.
 - `app.cognitagrc.io`: control plane + Foundry client-plane runtime.
 - `finguard-verify`: standalone npm package + Go binary shipped to
   regulators.
-- `policy-packs`: signed pack registry.
 
 Each repo owns exactly one plane concern.

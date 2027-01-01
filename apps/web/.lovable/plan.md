@@ -67,7 +67,7 @@ If session vars are absent (`LOVABLE_BROWSER_AUTH_STATUS != injected`), fall bac
 
 - **Architecture (p7):** render `docs/architecture.mmd` to PNG via `mmdc`. If mmdc isn't installed, redraw in reportlab using the same node/edge set — do NOT ship a raw `.mmd` reference inside the PDF.
 - **Two-plane harness (p8):** convert the ASCII diagram in `docs/harness.md` into a proper boxed diagram: left column "Client tenant / VNet", right column "Cognita control plane", signed-pack arrow crossing the boundary, dashed lines for aspirational components (matching the `classDef gap` convention already in the repo).
-- **Foundry (p9):** new diagram showing Foundry Agent Service → FinGuard guardrail hook → Azure SQL Ledger vault → Managed HSM signing → Entra ID auth → Purview classification, with the compliance-surface chips (FedRAMP High, DoD IL5, PCI DSS, HIPAA, SOC 1/2/3, ISO 27001/17/18/701, FFIEC) as a footer strip.
+- **Foundry (p9):** new diagram showing Foundry Agent Service → FinGuard guardrail hook → Azure SQL Ledger vault → Entra ID auth → Purview classification, with the compliance-surface chips (FedRAMP High, DoD IL5, PCI DSS, HIPAA, SOC 1/2/3, ISO 27001/17/18/701, FFIEC) as a footer strip.
 - **Outcome tree (p6):** vertical tree, north-star at top, A–G as leaves, each leaf tagged with its KPI target in mono.
 
 ## Build pipeline

@@ -1,5 +1,5 @@
 {
-  "$comment": "Key registry format (Evidence Pack Spec v1 §7). The production registry is published at https://app.cognitagrc.io/finguard/keys — pin a snapshot for air-gapped verification. Generate test keys with: pnpm tsx scripts/keygen.ts <key_id>",
+  "$comment": "Key registry format (Evidence Pack Spec v1 §7). The public key list is at https://app.cognitagrc.io/api/v1/finguard/keys — pin a snapshot for air-gapped verification. Generate test keys with: pnpm tsx scripts/keygen.ts <key_id>",
   "keys": [
     {
       "key_id": "cognita-prod-2026",

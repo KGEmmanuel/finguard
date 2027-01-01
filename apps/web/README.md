@@ -3,7 +3,6 @@
 Open-source AI governance, risk & compliance (GRC) demo for financial services — the free tier of the [Cognita GRC](https://app.cognitagrc.io) platform.
 
 **Repo:** https://github.com/KGEmmanuel/vigil-mesh
-**Live demo:** https://app.cognitagrc.io/finguard
 **Paid tiers:** https://app.cognitagrc.io/pricing
 
 Finguard gives you an inventory of AI systems, agent monitoring, policy guardrails, and an audit trail — enough to stand up lightweight AI GRC for a fintech without a commercial contract.
@@ -22,7 +21,6 @@ Finguard gives you an inventory of AI systems, agent monitoring, policy guardrai
 Not in this repo — available on the hosted platform:
 
 - SSO / SAML, multi-tenant org switcher
-- Signed evidence packs, SIEM export
 - Curated policy packs for SOC 2, ISO 42001, EU AI Act, NIST AI RMF
 - SLA & support
 

@@ -14,7 +14,6 @@ Expected output for this pack:
 ✔ 7/7 file hashes match MANIFEST
 ✔ pack_hash verified (spec v1.0)
 ✖ signature: ABSENT — unsigned demo pack
-  Production packs are Ed25519-signed · app.cognitagrc.io/finguard?utm_source=cli
 ```
 
 No network access is required. The verifier source is MIT: https://github.com/KGEmmanuel/finguard/tree/main/packages/verify

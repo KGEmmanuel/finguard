@@ -19,7 +19,7 @@ Design properties: packs are built in the browser and held by the user — "data
 
 ## Two plane (commercial)
 
-The client-data plane (telemetry, guardrail engine, vault, pack builder) runs inside the customer VNet. The Cognita control plane publishes signed policy packs and signs pack hashes — **only the 64-char `pack_hash` crosses the boundary, never data files** (Spec §7). Signing endpoint: `POST app.cognitagrc.io/api/v1/finguard/sign`; trust root: `GET /api/v1/finguard/keys`.
+The client-data plane (telemetry, guardrail engine, vault, pack builder) runs inside the customer VNet. Cognita does not offer pack signing today: packs are unsigned, and the verifier says so. The public key list stays at `GET https://app.cognitagrc.io/api/v1/finguard/keys`, so a pack signed earlier can still be verified (Spec §7).
 
 ## Monorepo layout
 
@@ -32,4 +32,4 @@ scripts/               golden build/check, keygen, sign-pack (ops)
 docs/spec/             Evidence Pack Spec v1
 ```
 
-Deploy: Cloudflare Pages builds `apps/web` from `main`; custom domain `finguard.cognitagrc.io`. Design docs with full rationale live in the Cognita program folder (audits, funnel design, 6-phase implementation plan).
+Deploy: Cloudflare Pages builds `apps/web` from `main`. Design docs with full rationale live in the Cognita program folder (audits, funnel design, 6-phase implementation plan).

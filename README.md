@@ -13,17 +13,7 @@ Open-source, offline-verifiable evidence packs for AI systems in regulated finan
 
 ## Try it in 60 seconds
 
-```bash
-# 1. Run the hosted demo (no signup — shared Demo CISO account)
-open https://finguard.cognitagrc.io
-
-# 2. Run the Mock SEC Exam, download the evidence pack
-
-# 3. Verify it offline — no vendor callback
-npx finguard-verify finguard-evidence-*.zip
-```
-
-Or verify the golden pack checked into this repo right now:
+Verify the golden pack checked into this repo:
 
 ```bash
 git clone https://github.com/KGEmmanuel/finguard && cd finguard
@@ -63,7 +53,7 @@ The hosted console self-hosts against your own Supabase project (Postgres + RLS,
 
 ## Open core
 
-The **format and the proof are open; the enforcement harness and the trust network are paid** — enforced by cryptography, not license text: anyone can build and verify packs; only the [published key registry](https://app.cognitagrc.io/api/v1/finguard/keys) signs them. Ed25519-signed packs, signed policy packs (ISO 42001 · EU AI Act · NIST AI RMF · SOC 2), inline enforce with break-glass, two-plane VNet deployment, and cross-tenant benchmarks are part of [Cognita FinGuard Enterprise](https://app.cognitagrc.io/pricing?utm_source=github&utm_medium=readme). Nothing in this repo will ever be relicensed or removed.
+The **format, the builder and the verifier are open**: anyone can build and verify packs. Packs are unsigned; the [published key list](https://app.cognitagrc.io/api/v1/finguard/keys) stays online so a pack signed earlier can still be verified. Nothing in this repo will ever be relicensed or removed.
 
 ## Contributing
 

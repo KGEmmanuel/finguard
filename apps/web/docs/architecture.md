@@ -43,13 +43,12 @@ The intended split:
   a Lovable-hosted Worker; tomorrow: a Foundry Agent Service extension
   inside the client tenant). Owns the audit vault, the guardrail feed,
   and the pack generator. Never sends raw event bodies out.
-- **Control plane** — Cognita GRC, hosted separately. Publishes signed
-  policy packs, receives redacted telemetry summaries, aggregates
-  benchmarks across tenants, and issues the Ed25519 keys that regulators
-  verify against.
+- **Control plane** — Cognita GRC, hosted separately. Receives redacted
+  telemetry summaries and aggregates benchmarks across tenants. It does
+  not sign packs today; it keeps the public key list online, so a pack
+  signed earlier can still be verified.
 
-A pack crosses the boundary as bytes only: PDF + CSVs + MANIFEST.json +
-`.sig`. The control plane never reads the client's raw audit vault.
+A pack crosses the boundary as bytes only: PDF + CSVs + MANIFEST.json. The control plane never reads the client's raw audit vault.
 
 ## Migrations
 

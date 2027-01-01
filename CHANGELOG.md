@@ -6,7 +6,7 @@
 - `@finguard/pack-spec` 1.0.0 — canonical hashing, MANIFEST types, Ed25519 verification, isomorphic verify core (Evidence Pack Spec v1.0). Zero dependencies.
 - `finguard-verify` 1.0.0 — offline CLI verifier: per-file SHA-256, canonical pack_hash recomputation, Ed25519 signature verification via `--key` or `--registry`, `--json` output. No telemetry.
 - Golden-pack determinism gate in CI: fixture inputs must rebuild to byte-identical MANIFEST and zip, in a non-UTC timezone, and verify with the CLI built from the same commit.
-- Ops tooling: `scripts/keygen.ts`, `scripts/sign-pack.ts` (design-partner pilots; production signing lives in the Cognita control plane).
+- Ops tooling: `scripts/keygen.ts`, `scripts/sign-pack.ts`.
 - Browser pack-builder reference implementation (`apps/web/src/pack-builder.ts`) with two-phase vault commit.
 - Evidence Pack Spec v1.0 (`docs/spec/evidence-pack-v1.md`).
 

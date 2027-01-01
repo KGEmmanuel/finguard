@@ -96,8 +96,7 @@ dashboard renders the latest row per KPI plus a 30-day sparkline.
   so the dashboard is data-driven, not code-driven.
 - **Live KPI board on `/audit`** — surfaces the outcome tree above to
   clients in the same view they already use for evidence packs.
-- **Regulator SDK** (offline `finguard verify` CLI + signed policy
-  packs) — parked; see the FDE architecture doc.
+- **Regulator SDK** (offline `finguard verify` CLI) — parked; see the FDE architecture doc.
 - **CI enforcement of PR-to-KPI linkage** — parked; needs GitHub
   Actions.
 - **SLO breach alerting** — parked; wire to Slack/email once

@@ -19,8 +19,8 @@ export interface UpgradeCtaProps {
 export function UpgradeCta({
   surface,
   variant = "default",
-  headline = "Ready for signed policy packs + inline enforce?",
-  subline = "Upgrade to the two-plane deployment with signed evidence, enforce mode, and regulator SDK access.",
+  headline = "FinGuard is open source",
+  subline = "Cognita's plans are described on its website.",
 }: UpgradeCtaProps) {
   const utm = new URLSearchParams({
     utm_source: "finguard",
@@ -56,7 +56,7 @@ export function UpgradeCta({
       >
         <span className="flex items-center gap-1.5">
           <Sparkles className="h-3 w-3" style={{ color: "var(--tier-3)" }} />
-          Upgrade at cognitagrc.io
+          Cognita's plans
         </span>
         <ArrowUpRight className="h-3 w-3" />
       </a>

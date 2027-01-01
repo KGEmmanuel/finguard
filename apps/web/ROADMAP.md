@@ -22,7 +22,6 @@ edges) · **ga** (production-ready) · **planned** (not started).
 | Item | Outcome | Status |
 |------|---------|--------|
 | Two-plane deployment reference (client VNet ↔ Cognita control plane) | G | planned |
-| Signed policy pack format + loader | E | planned |
 | `finguard verify` published to npm | C | planned |
 | Inline enforce mode (Tier-1) SDK | B | planned |
 | Foundry Agent Service extension | G | planned |
