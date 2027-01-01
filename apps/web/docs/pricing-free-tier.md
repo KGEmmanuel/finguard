@@ -20,7 +20,6 @@ MIT-licensed. Perfect for evaluating AI GRC or running lightweight governance in
 - SLA & priority support
 
 [View on GitHub →](https://github.com/KGEmmanuel/vigil-mesh)
-[Try the live demo →](https://app.cognitagrc.io/finguard)
 
 ---
 

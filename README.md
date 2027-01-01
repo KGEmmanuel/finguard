@@ -13,17 +13,7 @@ Open-source, offline-verifiable evidence packs for AI systems in regulated finan
 
 ## Try it in 60 seconds
 
-```bash
-# 1. Run the hosted demo (no signup — shared Demo CISO account)
-open https://finguard.cognitagrc.io
-
-# 2. Run the Mock SEC Exam, download the evidence pack
-
-# 3. Verify it offline — no vendor callback
-npx finguard-verify finguard-evidence-*.zip
-```
-
-Or verify the golden pack checked into this repo right now:
+Verify the golden pack checked into this repo:
 
 ```bash
 git clone https://github.com/KGEmmanuel/finguard && cd finguard

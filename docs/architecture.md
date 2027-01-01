@@ -32,4 +32,4 @@ scripts/               golden build/check, keygen, sign-pack (ops)
 docs/spec/             Evidence Pack Spec v1
 ```
 
-Deploy: Cloudflare Pages builds `apps/web` from `main`; custom domain `finguard.cognitagrc.io`. Design docs with full rationale live in the Cognita program folder (audits, funnel design, 6-phase implementation plan).
+Deploy: Cloudflare Pages builds `apps/web` from `main`. Design docs with full rationale live in the Cognita program folder (audits, funnel design, 6-phase implementation plan).
